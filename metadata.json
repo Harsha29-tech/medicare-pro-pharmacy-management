@@ -1,0 +1,6 @@
+{
+  "name": "MEDICARE PRO",
+  "description": "Smart Pharmacy Intelligence Dashboard — Smarter Inventory. Safer Medicines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
