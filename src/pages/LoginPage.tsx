@@ -10,10 +10,8 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { BrandLogo } from '../components/common/BrandLogo';
-import {
-  MarqueeMosaicColumns,
-  MaskedLineHeadline,
-} from '../components/common/MarqueeMosaicColumns';
+import { MarqueeMosaicColumns } from '../components/common/MarqueeMosaicColumns';
+import { PendantDrop, StripMaskText } from '../components/common/OvraMotion';
 import { usePharmacy } from '../context/PharmacyContext';
 import { UserRole } from '../types/pharmacy';
 
@@ -73,30 +71,53 @@ export const LoginPage: React.FC = () => {
           <div className="pointer-events-none absolute -bottom-20 -left-12 h-64 w-64 rounded-full bg-[#0284C7]/10 blur-xl" />
 
           <div className="relative z-10">
-            <div className="animate-mp-nav-down" style={{ animationDelay: '180ms' }}>
-              <BrandLogo inverted={false} />
+            <div className="flex items-start justify-between gap-3">
+              <div className="animate-mp-nav-down" style={{ animationDelay: '160ms' }}>
+                <BrandLogo inverted={false} />
+              </div>
+
+              {/* Ovra-inspired cord-dropped status pendants */}
+              <div className="hidden sm:flex items-start gap-2.5 -mt-8 sm:-mt-10">
+                <PendantDrop delayMs={320} showCord>
+                  <div className="rounded-xl border border-white/80 dark:border-slate-700 bg-white/85 dark:bg-[#0B1523]/80 px-2.5 py-1.5 text-[10px] font-bold text-[#087F78] dark:text-[#14B8A6] shadow-sm backdrop-blur-xs">
+                    FEFO Live
+                  </div>
+                </PendantDrop>
+                <PendantDrop delayMs={520} showCord>
+                  <div className="rounded-xl border border-white/80 dark:border-slate-700 bg-white/85 dark:bg-[#0B1523]/80 px-2.5 py-1.5 text-[10px] font-bold text-[#0284C7] shadow-sm backdrop-blur-xs">
+                    INR (₹)
+                  </div>
+                </PendantDrop>
+                <PendantDrop delayMs={720} showCord>
+                  <div className="rounded-xl border border-white/80 dark:border-slate-700 bg-white/85 dark:bg-[#0B1523]/80 px-2.5 py-1.5 text-[10px] font-bold text-[#6D28D9] dark:text-violet-300 shadow-sm backdrop-blur-xs">
+                    Expiry AI
+                  </div>
+                </PendantDrop>
+              </div>
             </div>
-            <MaskedLineHeadline
-              lines={['Smarter Inventory.', 'Safer Medicines.']}
-              baseDelayMs={260}
-              staggerMs={85}
-              highlightLineIndex={1}
-              className="mt-7 text-3xl sm:text-4xl font-extrabold text-[#243447] dark:text-white tracking-tight leading-[1.04]"
-            />
+
+            <h1 className="mt-7 flex flex-col items-start text-3xl sm:text-4xl font-extrabold text-[#243447] dark:text-white tracking-tight leading-[1.06]">
+              <StripMaskText text="Smarter Inventory." delayMs={200} />
+              <StripMaskText
+                text="Safer Medicines."
+                delayMs={380}
+                highlightColor="var(--mp-primary)"
+              />
+            </h1>
             <p
-              className="mt-3 text-sm text-[#64748B] dark:text-slate-300 leading-relaxed max-w-md animate-mp-quart-up"
-              style={{ animationDelay: '640ms' }}
+              className="mt-3 text-sm text-[#64748B] dark:text-slate-300 leading-relaxed max-w-md animate-ovra-ui-rise"
+              style={{ animationDelay: '700ms' }}
             >
               A modern pharmacy intelligence platform built for real-time batch expiry monitoring,
               FEFO dispatch enforcement, supplier orchestration, and INR inventory valuation.
             </p>
           </div>
 
-          {/* ATRIUM-Inspired 3-Column Opposing Marquee Mosaic */}
+          {/* 3-Column Opposing Marquee Mosaic */}
           <div className="relative z-10 my-6">
             <MarqueeMosaicColumns
               variant="login"
-              className="h-[250px] rounded-2xl border border-white/70 dark:border-slate-700/70 bg-white/45 dark:bg-[#0B1523]/45 p-2.5 backdrop-blur-xs shadow-sm"
+              className="h-[246px] rounded-2xl border border-white/70 dark:border-slate-700/70 bg-white/45 dark:bg-[#0B1523]/45 p-2.5 backdrop-blur-xs shadow-sm"
             />
           </div>
 

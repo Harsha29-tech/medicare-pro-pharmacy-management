@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Activity, HeartPulse, Pill, ShieldCheck } from 'lucide-react';
-import { MaskedLineHeadline } from './MarqueeMosaicColumns';
+import { PendantDrop, StripMaskText } from './OvraMotion';
 
 interface WelcomeSplashProps {
   onComplete: () => void;
@@ -21,11 +21,11 @@ export const WelcomeSplash: React.FC<WelcomeSplashProps> = ({ onComplete }) => {
 
     const exitTimer = window.setTimeout(() => {
       setExiting(true);
-    }, 2050);
+    }, 2350);
 
     const doneTimer = window.setTimeout(() => {
       onComplete();
-    }, 2450);
+    }, 2750);
 
     return () => {
       window.clearTimeout(exitTimer);
@@ -86,79 +86,84 @@ export const WelcomeSplash: React.FC<WelcomeSplashProps> = ({ onComplete }) => {
 
       {/* Central Animated Logo + Brand Name + Tagline */}
       <div className="relative z-10 flex flex-col items-center px-6 text-center">
-        {/* Animated Logo Container */}
-        <div className="relative mb-6 flex items-center justify-center">
-          <div
-            className="absolute -inset-3 rounded-3xl opacity-30 blur-xl animate-mp-pulse-soft"
-            style={{
-              background: 'linear-gradient(135deg, var(--mp-primary), var(--mp-deep))',
-            }}
-          />
-          <div
-            className="relative flex h-20 w-20 items-center justify-center rounded-2xl shadow-xl animate-mp-logo-reveal"
-            style={{
-              background: 'linear-gradient(135deg, var(--mp-primary), var(--mp-deep))',
-            }}
-          >
-            <svg
-              width="48"
-              height="48"
-              viewBox="0 0 36 36"
-              fill="none"
-              aria-hidden="true"
-              className="text-white"
+        {/* Animated Logo Container with Pendant Drop */}
+        <PendantDrop delayMs={100} className="mb-6">
+          <div className="relative flex items-center justify-center">
+            <div
+              className="absolute -inset-3 rounded-3xl opacity-30 blur-xl animate-mp-pulse-soft"
+              style={{
+                background: 'linear-gradient(135deg, var(--mp-primary), var(--mp-deep))',
+              }}
+            />
+            <div
+              className="relative flex h-20 w-20 items-center justify-center rounded-2xl shadow-xl animate-mp-logo-reveal"
+              style={{
+                background: 'linear-gradient(135deg, var(--mp-primary), var(--mp-deep))',
+              }}
             >
-              {/* Hexagonal Shield with stroke-draw animation */}
-              <path
-                d="M6 11L18 4.5L30 11V25L18 31.5L6 25V11Z"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinejoin="round"
-                className="animate-mp-draw-stroke"
-              />
-              {/* Medical Cross */}
-              <path
-                d="M18 11.5V24.5M11.5 18H24.5"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                opacity="0.28"
-              />
-              {/* ECG Healthcare Pulse Line */}
-              <path
-                d="M8.5 18.5H13L15.2 13.5L18.2 23.5L20.8 16L22.5 18.5H27.5"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="animate-mp-pulse-line"
-                style={{ animationDelay: '220ms' }}
-              />
-            </svg>
+              <svg
+                width="48"
+                height="48"
+                viewBox="0 0 36 36"
+                fill="none"
+                aria-hidden="true"
+                className="text-white"
+              >
+                {/* Hexagonal Shield with stroke-draw animation */}
+                <path
+                  d="M6 11L18 4.5L30 11V25L18 31.5L6 25V11Z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                  className="animate-mp-draw-stroke"
+                />
+                {/* Medical Cross */}
+                <path
+                  d="M18 11.5V24.5M11.5 18H24.5"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  opacity="0.28"
+                />
+                {/* ECG Healthcare Pulse Line */}
+                <path
+                  d="M8.5 18.5H13L15.2 13.5L18.2 23.5L20.8 16L22.5 18.5H27.5"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="animate-mp-pulse-line"
+                  style={{ animationDelay: '220ms' }}
+                />
+              </svg>
+            </div>
           </div>
-        </div>
+        </PendantDrop>
 
-        {/* Masked Line-Clip Brand Reveal */}
-        <MaskedLineHeadline
-          lines={['MEDICARE', 'PRO']}
-          baseDelayMs={220}
-          staggerMs={95}
-          highlightLineIndex={1}
-          className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[0.98] text-[#243447] dark:text-white"
-        />
+        {/* Vertical Strip-Sliced Brand Reveal with Baseline Grow */}
+        <h1 className="flex flex-col items-center text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.02] text-[#243447] dark:text-white">
+          <StripMaskText text="MEDICARE" delayMs={180} growOnIntro growDelayMs={720} />
+          <StripMaskText
+            text="PRO"
+            delayMs={320}
+            growOnIntro
+            growDelayMs={720}
+            highlightColor="var(--mp-primary)"
+          />
+        </h1>
 
         {/* Tagline */}
         <p
-          className="mt-3 text-sm sm:text-base font-medium text-[#64748B] dark:text-slate-300 animate-mp-quart-up"
-          style={{ animationDelay: '640ms' }}
+          className="mt-3 text-sm sm:text-base font-medium text-[#64748B] dark:text-slate-300 animate-ovra-ui-rise"
+          style={{ animationDelay: '960ms' }}
         >
           Smarter Inventory. Safer Medicines.
         </p>
 
         {/* Animated Loading Progress Indicator */}
         <div
-          className="mt-8 w-56 sm:w-64 animate-mp-fade-up"
-          style={{ animationDelay: '840ms' }}
+          className="mt-8 w-56 sm:w-64 animate-ovra-ui-rise"
+          style={{ animationDelay: '1080ms' }}
         >
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800">
             <div

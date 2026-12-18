@@ -41,10 +41,8 @@ import {
   KpiSkeletonGrid,
   ScrollRevealSection,
 } from '../components/common/LoadingSkeletons';
-import {
-  MarqueeMosaicColumns,
-  MaskedLineHeadline,
-} from '../components/common/MarqueeMosaicColumns';
+import { MarqueeMosaicColumns } from '../components/common/MarqueeMosaicColumns';
+import { OvraCounter, PendantDrop, StripMaskText } from '../components/common/OvraMotion';
 import { usePharmacy } from '../context/PharmacyContext';
 import { ExpiryBucket, PageRoute } from '../types/pharmacy';
 import {
@@ -236,7 +234,8 @@ export const OverviewDashboard: React.FC = () => {
 
   const kpiCards: {
     label: string;
-    value: string;
+    numValue: number;
+    formatter?: (n: number) => string;
     description: string;
     status: string;
     trend?: string;
@@ -249,7 +248,7 @@ export const OverviewDashboard: React.FC = () => {
   }[] = [
     {
       label: 'Total Medicines',
-      value: String(kpis.totalMedicines),
+      numValue: kpis.totalMedicines,
       description: 'Active SKUs in catalogue',
       status: 'Catalogue synced',
       trend: '+2 this month',
@@ -261,7 +260,8 @@ export const OverviewDashboard: React.FC = () => {
     },
     {
       label: 'Total Stock Units',
-      value: kpis.totalInventoryUnits.toLocaleString('en-IN'),
+      numValue: kpis.totalInventoryUnits,
+      formatter: (n) => n.toLocaleString('en-IN'),
       description: `${kpis.totalReservedUnits} units reserved`,
       status: 'FEFO ready',
       trend: '+14% inflow',
@@ -273,7 +273,8 @@ export const OverviewDashboard: React.FC = () => {
     },
     {
       label: 'Inventory Valuation',
-      value: formatCurrency(kpis.totalInventoryValue, '₹'),
+      numValue: Math.round(kpis.totalInventoryValue),
+      formatter: (n) => formatCurrency(n, '₹'),
       description: 'Usable INR stock value',
       status: 'Live valuation',
       trend: '+8.4% vs prev',
@@ -285,7 +286,7 @@ export const OverviewDashboard: React.FC = () => {
     },
     {
       label: 'Expiring Medicines',
-      value: String(kpis.expiringMedicinesCount),
+      numValue: kpis.expiringMedicinesCount,
       description: `Within ${settings.expiryWarningDays} days`,
       status: kpis.expiringMedicinesCount > 0 ? 'Prioritize FEFO' : 'Clear window',
       pastelBg: 'bg-[#FFF1E8]/85 dark:bg-[#10243A]',
@@ -297,7 +298,7 @@ export const OverviewDashboard: React.FC = () => {
     },
     {
       label: 'Expired Batches',
-      value: String(kpis.expiredBatchesCount),
+      numValue: kpis.expiredBatchesCount,
       description: 'Blocked from FEFO issue',
       status: kpis.expiredBatchesCount > 0 ? 'Isolate & review' : 'Zero expired',
       pastelBg: 'bg-[#FFF1F3] dark:bg-[#10243A]',
@@ -309,7 +310,7 @@ export const OverviewDashboard: React.FC = () => {
     },
     {
       label: 'Low Stock Items',
-      value: String(kpis.lowStockMedicinesCount),
+      numValue: kpis.lowStockMedicinesCount,
       description: 'At or below min threshold',
       status: kpis.lowStockMedicinesCount > 0 ? 'Reorder advised' : 'Healthy buffer',
       pastelBg: 'bg-[#FFF1E8]/85 dark:bg-[#10243A]',
@@ -320,7 +321,7 @@ export const OverviewDashboard: React.FC = () => {
     },
     {
       label: 'Out of Stock Items',
-      value: String(kpis.outOfStockMedicinesCount),
+      numValue: kpis.outOfStockMedicinesCount,
       description: 'Zero usable units',
       status: kpis.outOfStockMedicinesCount > 0 ? 'Urgent restock' : 'None depleted',
       pastelBg: 'bg-[#FFF1F3] dark:bg-[#10243A]',
@@ -331,7 +332,7 @@ export const OverviewDashboard: React.FC = () => {
     },
     {
       label: 'Active Suppliers',
-      value: String(kpis.activeSuppliersCount),
+      numValue: kpis.activeSuppliersCount,
       description: 'Verified Indian distributors',
       status: 'Network active',
       pastelBg: 'bg-[#E6F7F3]/75 dark:bg-[#10243A]',
@@ -458,19 +459,17 @@ export const OverviewDashboard: React.FC = () => {
                 </span>
               </div>
 
-              <MaskedLineHeadline
-                lines={[
-                  'Good Morning,',
-                  `${authSession?.role === 'STAFF' ? authSession.name : 'Administrator'}!`,
-                ]}
-                baseDelayMs={260}
-                staggerMs={85}
-                highlightLineIndex={1}
-                className="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight leading-[1.06] text-[#243447] dark:text-white"
-              />
+              <h1 className="mt-4 flex flex-col items-start text-2xl sm:text-3xl font-extrabold tracking-tight leading-[1.08] text-[#243447] dark:text-white">
+                <StripMaskText text="Good Morning," delayMs={160} />
+                <StripMaskText
+                  text={`${authSession?.role === 'STAFF' ? authSession.name : 'Administrator'}!`}
+                  delayMs={320}
+                  highlightColor="var(--mp-primary)"
+                />
+              </h1>
               <p
-                className="mt-2.5 text-sm text-[#64748B] dark:text-slate-300 animate-mp-quart-up"
-                style={{ animationDelay: '620ms' }}
+                className="mt-2.5 text-sm text-[#64748B] dark:text-slate-300 animate-ovra-ui-rise"
+                style={{ animationDelay: '640ms' }}
               >
                 Welcome to your pharmacy command centre.{' '}
                 <span className="font-semibold text-[#243447] dark:text-white">
@@ -543,11 +542,9 @@ export const OverviewDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Inventory Health Score Card */}
-        <div
-          className="xl:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#10243A] p-5 flex flex-col justify-between theme-transition animate-mp-fade-up"
-          style={{ animationDelay: '75ms' }}
-        >
+        {/* Inventory Health Score Card with Pendant Drop & EaseOutCubic Ticker */}
+        <PendantDrop delayMs={180} className="xl:col-span-4 flex">
+          <div className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#10243A] p-5 flex flex-col justify-between theme-transition">
           <div className="flex items-start justify-between gap-2">
             <div>
               <h2 className="text-sm font-bold text-[#243447] dark:text-white">
@@ -599,9 +596,12 @@ export const OverviewDashboard: React.FC = () => {
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-mono text-2xl font-extrabold tabular-nums text-[#243447] dark:text-white">
-                  {healthScore.score}
-                </span>
+                <OvraCounter
+                  value={healthScore.score}
+                  durationMs={850}
+                  delayMs={320}
+                  className="font-mono text-2xl font-extrabold tabular-nums text-[#243447] dark:text-white"
+                />
                 <span className="text-[10px] font-semibold text-[#8190A5]">of 100</span>
               </div>
             </div>
@@ -640,7 +640,8 @@ export const OverviewDashboard: React.FC = () => {
               batches.
             </div>
           )}
-        </div>
+          </div>
+        </PendantDrop>
       </div>
 
       {/* 8 Pastel KPI Cards */}
@@ -655,8 +656,8 @@ export const OverviewDashboard: React.FC = () => {
                 key={card.label}
                 type="button"
                 onClick={() => navigate(card.route, { filterHint: card.filterHint })}
-                className={`group text-left rounded-2xl border border-slate-200/90 dark:border-slate-800 ${card.pastelBg} p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg theme-transition animate-mp-fade-up`}
-                style={{ animationDelay: `${120 + idx * 45}ms` }}
+                className={`group text-left rounded-2xl border border-slate-200/90 dark:border-slate-800 ${card.pastelBg} p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg theme-transition animate-ovra-ui-rise`}
+                style={{ animationDelay: `${260 + idx * 80}ms` }}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -664,7 +665,12 @@ export const OverviewDashboard: React.FC = () => {
                       {card.label}
                     </p>
                     <p className="mt-1.5 font-mono text-xl sm:text-2xl font-extrabold tracking-tight tabular-nums text-[#243447] dark:text-white truncate">
-                      {card.value}
+                      <OvraCounter
+                        value={card.numValue}
+                        durationMs={800}
+                        delayMs={320 + idx * 60}
+                        formatter={card.formatter}
+                      />
                     </p>
                   </div>
                   <div

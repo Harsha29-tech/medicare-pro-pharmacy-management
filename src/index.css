@@ -336,6 +336,52 @@
   }
 }
 
+/* Ovra Pendant-Lamp Strip-Mask & Cord-Drop Motion */
+@keyframes ovra-strip-in {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ovra-pendant-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -110px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ovra-ui-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-ovra-strip-in {
+  will-change: transform;
+  animation: ovra-strip-in 330ms cubic-bezier(0.22, 0.8, 0.3, 1) backwards;
+}
+
+.animate-ovra-pendant-drop {
+  will-change: transform, opacity;
+  animation: ovra-pendant-drop 850ms cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+.animate-ovra-ui-rise {
+  animation: ovra-ui-rise 420ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
 /* Animation Utility Classes */
 .animate-mp-fade-in {
   animation: mp-fade-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
